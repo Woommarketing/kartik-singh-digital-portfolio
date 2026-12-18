@@ -1,13 +1,15 @@
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Linkedin, Mail } from "lucide-react";
 import { CONTACT } from "@/lib/site-data";
 import { auditSchema, BUDGETS, buildAuditMailto, type AuditInput } from "@/lib/audit-form";
+import type { PortfolioVariant } from "@/lib/portfolio";
 
 const field = "w-full rounded-full border border-border bg-muted px-5 h-12 text-[15px] text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-3 focus:ring-ring/30";
 
-export function ContactSection() {
+export function ContactSection({ variant = "client" }: { variant?: PortfolioVariant }) {
   const [errors, setErrors] = useState<Partial<Record<keyof AuditInput, string>>>({});
   const [sent, setSent] = useState<string | null>(null);
+  const job = variant === "job";
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -39,9 +41,9 @@ export function ContactSection() {
     <div className="grid overflow-hidden rounded-[28px] border border-border shadow-brand lg:grid-cols-[1fr_1.15fr]">
       <div className="bg-ink p-8 text-ink-foreground md:p-12">
         <h2 className="text-[40px] font-extrabold leading-[1.02] md:text-[52px]">
-          Let's grow <br />your <span className="text-brand">brand</span>
+          {job ? <>Let's talk <br />about <span className="text-brand">growth</span></> : <>Let's grow <br />your <span className="text-brand">brand</span></>}
         </h2>
-        <p className="mt-5 text-[17px] opacity-75">Book a free 20-min audit call</p>
+        <p className="mt-5 text-[17px] opacity-75">{job ? "Digital marketing roles, projects and collaborations" : "Book a free 20-min audit call"}</p>
         <ul className="mt-10">
           {rows.map((r) => (
             <li key={r.label} className="border-b border-ink-foreground/15 last:border-0">
@@ -56,7 +58,18 @@ export function ContactSection() {
         </ul>
       </div>
       <div className="bg-background p-8 md:p-12">
-        {sent ? (
+        {job ? (
+          <div className="flex h-full flex-col justify-center">
+            <p className="eyebrow">Contact</p>
+            <h3 className="mt-3 text-[32px] font-extrabold leading-tight">Have a role or project in mind?</h3>
+            <p className="mt-4 max-w-md text-[16px] leading-relaxed text-muted-foreground">Email me with the role, team and goals you have in mind, or connect on LinkedIn. I’ll be glad to walk you through the campaigns, rankings and projects shown here.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${CONTACT.email}?subject=Digital%20marketing%20opportunity%20for%20Kartik`} className="inline-flex h-12 items-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold text-primary-foreground shadow-cta"><Mail size={17} /> Email Kartik</a>
+              <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full border border-border px-7 text-[15px] font-semibold hover:bg-ink hover:text-ink-foreground"><Linkedin size={17} /> Connect on LinkedIn</a>
+            </div>
+            <p className="mt-5 break-all text-[14px] text-muted-foreground">{CONTACT.email}</p>
+          </div>
+        ) : sent ? (
           <div className="flex h-full flex-col justify-center" role="status">
             <CheckCircle2 className="text-primary" size={40} />
             <h3 className="mt-4 text-[30px] font-extrabold">Your email is ready to send</h3>

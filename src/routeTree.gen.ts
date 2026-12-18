@@ -14,6 +14,11 @@ import { Route as PaidAdsRouteImport } from './routes/paid-ads'
 import { Route as SeoRouteImport } from './routes/seo'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
 import { Route as WebDevelopmentRouteImport } from './routes/web-development'
+import { Route as JobIndexRouteImport } from './routes/job.index'
+import { Route as JobPaidAdsRouteImport } from './routes/job.paid-ads'
+import { Route as JobSeoRouteImport } from './routes/job.seo'
+import { Route as JobSocialMediaRouteImport } from './routes/job.social-media'
+import { Route as JobWebDevelopmentRouteImport } from './routes/job.web-development'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +45,31 @@ const WebDevelopmentRoute = WebDevelopmentRouteImport.update({
   path: '/web-development',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JobIndexRoute = JobIndexRouteImport.update({
+  id: '/job/',
+  path: '/job/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobPaidAdsRoute = JobPaidAdsRouteImport.update({
+  id: '/job/paid-ads',
+  path: '/job/paid-ads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobSeoRoute = JobSeoRouteImport.update({
+  id: '/job/seo',
+  path: '/job/seo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobSocialMediaRoute = JobSocialMediaRouteImport.update({
+  id: '/job/social-media',
+  path: '/job/social-media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobWebDevelopmentRoute = JobWebDevelopmentRouteImport.update({
+  id: '/job/web-development',
+  path: '/job/web-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +77,11 @@ export interface FileRoutesByFullPath {
   '/seo': typeof SeoRoute
   '/social-media': typeof SocialMediaRoute
   '/web-development': typeof WebDevelopmentRoute
+  '/job/paid-ads': typeof JobPaidAdsRoute
+  '/job/seo': typeof JobSeoRoute
+  '/job/social-media': typeof JobSocialMediaRoute
+  '/job/web-development': typeof JobWebDevelopmentRoute
+  '/job/': typeof JobIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +89,11 @@ export interface FileRoutesByTo {
   '/seo': typeof SeoRoute
   '/social-media': typeof SocialMediaRoute
   '/web-development': typeof WebDevelopmentRoute
+  '/job/paid-ads': typeof JobPaidAdsRoute
+  '/job/seo': typeof JobSeoRoute
+  '/job/social-media': typeof JobSocialMediaRoute
+  '/job/web-development': typeof JobWebDevelopmentRoute
+  '/job': typeof JobIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,12 +102,37 @@ export interface FileRoutesById {
   '/seo': typeof SeoRoute
   '/social-media': typeof SocialMediaRoute
   '/web-development': typeof WebDevelopmentRoute
+  '/job/paid-ads': typeof JobPaidAdsRoute
+  '/job/seo': typeof JobSeoRoute
+  '/job/social-media': typeof JobSocialMediaRoute
+  '/job/web-development': typeof JobWebDevelopmentRoute
+  '/job/': typeof JobIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/paid-ads' | '/seo' | '/social-media' | '/web-development'
+  fullPaths:
+    | '/'
+    | '/paid-ads'
+    | '/seo'
+    | '/social-media'
+    | '/web-development'
+    | '/job/paid-ads'
+    | '/job/seo'
+    | '/job/social-media'
+    | '/job/web-development'
+    | '/job/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/paid-ads' | '/seo' | '/social-media' | '/web-development'
+  to:
+    | '/'
+    | '/paid-ads'
+    | '/seo'
+    | '/social-media'
+    | '/web-development'
+    | '/job/paid-ads'
+    | '/job/seo'
+    | '/job/social-media'
+    | '/job/web-development'
+    | '/job'
   id:
     | '__root__'
     | '/'
@@ -75,6 +140,11 @@ export interface FileRouteTypes {
     | '/seo'
     | '/social-media'
     | '/web-development'
+    | '/job/paid-ads'
+    | '/job/seo'
+    | '/job/social-media'
+    | '/job/web-development'
+    | '/job/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -83,6 +153,11 @@ export interface RootRouteChildren {
   SeoRoute: typeof SeoRoute
   SocialMediaRoute: typeof SocialMediaRoute
   WebDevelopmentRoute: typeof WebDevelopmentRoute
+  JobPaidAdsRoute: typeof JobPaidAdsRoute
+  JobSeoRoute: typeof JobSeoRoute
+  JobSocialMediaRoute: typeof JobSocialMediaRoute
+  JobWebDevelopmentRoute: typeof JobWebDevelopmentRoute
+  JobIndexRoute: typeof JobIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -122,6 +197,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WebDevelopmentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/job/': {
+      id: '/job/'
+      path: '/job'
+      fullPath: '/job/'
+      preLoaderRoute: typeof JobIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/job/paid-ads': {
+      id: '/job/paid-ads'
+      path: '/job/paid-ads'
+      fullPath: '/job/paid-ads'
+      preLoaderRoute: typeof JobPaidAdsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/job/seo': {
+      id: '/job/seo'
+      path: '/job/seo'
+      fullPath: '/job/seo'
+      preLoaderRoute: typeof JobSeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/job/social-media': {
+      id: '/job/social-media'
+      path: '/job/social-media'
+      fullPath: '/job/social-media'
+      preLoaderRoute: typeof JobSocialMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/job/web-development': {
+      id: '/job/web-development'
+      path: '/job/web-development'
+      fullPath: '/job/web-development'
+      preLoaderRoute: typeof JobWebDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -131,6 +241,11 @@ const rootRouteChildren: RootRouteChildren = {
   SeoRoute: SeoRoute,
   SocialMediaRoute: SocialMediaRoute,
   WebDevelopmentRoute: WebDevelopmentRoute,
+  JobPaidAdsRoute: JobPaidAdsRoute,
+  JobSeoRoute: JobSeoRoute,
+  JobSocialMediaRoute: JobSocialMediaRoute,
+  JobWebDevelopmentRoute: JobWebDevelopmentRoute,
+  JobIndexRoute: JobIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

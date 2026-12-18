@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+
+- Keep the client and job portfolios on shared page components with explicit variant props; paths, metadata and audience-specific copy differ while the underlying work and results stay consistent.

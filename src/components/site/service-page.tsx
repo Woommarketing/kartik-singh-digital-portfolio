@@ -4,11 +4,11 @@ import { ArrowRight, Check } from "lucide-react";
 import { SiteHeader, SiteFooter, Section, SectionTitle, Chip, AuditBanner } from "./layout";
 import { Reveal, Tilt } from "./motion";
 import { SERVICES } from "@/lib/site-data";
-
-type ServicePath = "/paid-ads" | "/seo" | "/social-media" | "/web-development";
+import { portfolioHome, portfolioServicePath, type ClientServicePath, type PortfolioVariant } from "@/lib/portfolio";
 
 export type ServicePageProps = {
-  path: ServicePath;
+  path: ClientServicePath;
+  variant?: PortfolioVariant;
   eyebrow: string;
   title: string;
   accent: string;
@@ -24,23 +24,27 @@ export type ServicePageProps = {
 };
 
 export function ServicePage(p: ServicePageProps) {
+  const variant = p.variant ?? "client";
+  const job = variant === "job";
+  const home = portfolioHome(variant);
+
   return (
     <>
-      <SiteHeader />
+      <SiteHeader variant={variant} />
       <main>
         <section className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 pt-10 pb-6 md:px-12 md:pt-16 lg:grid-cols-[1.05fr_1fr]">
           <div>
-            <nav aria-label="Breadcrumb" className="mb-5 text-[13px] text-muted-foreground"><Link to="/" className="hover:text-foreground">Home</Link> / <span className="text-foreground">{p.eyebrow}</span></nav>
+            <nav aria-label="Breadcrumb" className="mb-5 text-[13px] text-muted-foreground"><Link to={home} className="hover:text-foreground">Home</Link> / <span className="text-foreground">{p.eyebrow}</span></nav>
             <p className="eyebrow">{p.eyebrow}</p>
             <h1 className="mt-3 text-[44px] font-extrabold leading-[0.98] md:text-[68px]">{p.title} <span className="text-brand">{p.accent}</span></h1>
             <p className="mt-6 max-w-[560px] text-[17px] leading-relaxed text-muted-foreground">{p.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/" hash="contact" className="inline-flex h-12 items-center rounded-full bg-brand px-7 text-[15px] font-semibold text-primary-foreground shadow-cta">Book a free audit</Link>
-              <Link to="/" hash="work" className="inline-flex h-12 items-center rounded-full border border-border px-7 text-[15px] font-semibold hover:bg-ink hover:text-ink-foreground">See case studies</Link>
+              <Link to={home} hash="contact" className="inline-flex h-12 items-center rounded-full bg-brand px-7 text-[15px] font-semibold text-primary-foreground shadow-cta">{job ? "Contact me" : "Book a free audit"}</Link>
+              <Link to={home} hash="work" className="inline-flex h-12 items-center rounded-full border border-border px-7 text-[15px] font-semibold hover:bg-ink hover:text-ink-foreground">See case studies</Link>
             </div>
           </div>
           <Tilt>
-            <img src={p.heroImg} alt={p.heroAlt} fetchPriority="high" className="aspect-[16/11] w-full rotate-1 rounded-[28px] border-4 border-background object-cover shadow-brand" />
+            <img src={p.heroImg} alt={p.heroAlt} fetchPriority="high" width={1536} height={960} className="aspect-[16/11] w-full rotate-1 rounded-[28px] border-4 border-background object-cover shadow-brand" />
           </Tilt>
         </section>
 
@@ -99,11 +103,11 @@ export function ServicePage(p: ServicePageProps) {
         </Section>
 
         <Section>
-          <AuditBanner title="Ready to grow" accent="your brand?" />
+          <AuditBanner variant={variant} title={job ? "Looking for a digital marketer" : "Ready to grow"} accent={job ? "for your team?" : "your brand?"} />
           <p className="mt-12 eyebrow">More services</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             {SERVICES.filter((s) => s.to !== p.path).map((s) => (
-              <Link key={s.to} to={s.to} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-[22px] border border-border p-5 hover:bg-muted">
+              <Link key={s.to} to={portfolioServicePath(variant, s.to)} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-[22px] border border-border p-5 hover:bg-muted">
                 <span className="min-w-0"><span className="block font-semibold">{s.title}</span><span className="block truncate text-[13px] text-muted-foreground">{s.line}</span></span>
                 <ArrowRight size={18} className="text-muted-foreground group-hover:text-primary" />
               </Link>
@@ -111,7 +115,7 @@ export function ServicePage(p: ServicePageProps) {
           </div>
         </Section>
       </main>
-      <SiteFooter />
+      <SiteFooter variant={variant} />
     </>
   );
 }

@@ -1,7 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { IMG } from "@/lib/images";
+import { portfolioServicePath, type ClientServicePath, type PortfolioVariant } from "@/lib/portfolio";
 
-const CASES = [
+const CASES: {
+  tag: string;
+  a: string;
+  b: string;
+  rest: string;
+  img: string;
+  alt: string;
+  problem: string;
+  strategy: string;
+  result: string;
+  to: ClientServicePath;
+}[] = [
   {
     tag: "Research publishing brand",
     a: "0", b: "3M", rest: "people reached in India",
@@ -9,7 +21,7 @@ const CASES = [
     problem: "A research brand needed researchers across India to know its name before they chose where to publish.",
     strategy: "A broad awareness campaign on Meta with tight interest groups for scholars and faculty, refreshed creatives every stage.",
     result: "2,993,067 people reached and 3,748,592 impressions at just ₹2.81 per 1,000 people reached.",
-    to: "/paid-ads" as const,
+    to: "/paid-ads",
   },
   {
     tag: "Education brand",
@@ -18,7 +30,7 @@ const CASES = [
     problem: "An education brand wanted students to see its programs again and again, not just once.",
     strategy: "Swipeable carousel ads with one benefit per card, built for frequency and saves.",
     result: "1,674,463 people reached, 7,267,795 impressions, and Meta marked it a high performing campaign.",
-    to: "/social-media" as const,
+    to: "/social-media",
   },
   {
     tag: "Global awareness brand",
@@ -27,7 +39,7 @@ const CASES = [
     problem: "A brand launching outside India started from almost zero reach in foreign markets.",
     strategy: "Country-by-country audience testing, then budget moved to the markets that responded cheapest.",
     result: "Reach grew from 32,959 to 1,365,450 at ₹11.32 per 1,000 people reached.",
-    to: "/paid-ads" as const,
+    to: "/paid-ads",
   },
   {
     tag: "Academic publishing site",
@@ -36,11 +48,11 @@ const CASES = [
     problem: "A publishing website was invisible for the searches its researchers actually type.",
     strategy: "Keyword mapping, on-page fixes, internal linking, technical cleanup and a page speed boost of 4.5.",
     result: "Average position 8.7, 3,680 impressions and a 2.9% click-through rate in two months.",
-    to: "/seo" as const,
+    to: "/seo",
   },
 ];
 
-export function CaseStack() {
+export function CaseStack({ variant = "client" }: { variant?: PortfolioVariant }) {
   return (
     <div className="relative">
       {CASES.map((c, i) => (
@@ -49,7 +61,7 @@ export function CaseStack() {
           className="sticky mb-8 grid gap-6 rounded-[28px] border border-border bg-background p-3 shadow-brand md:grid-cols-[0.9fr_1.1fr] md:p-3"
           style={{ top: `${96 + i * 22}px` }}
         >
-          <img src={c.img} alt={c.alt} loading="lazy" className="h-56 w-full rounded-[22px] object-cover md:h-[400px]" />
+          <img src={c.img} alt={c.alt} loading="lazy" width={c.to === "/seo" ? 1536 : 1104} height={c.to === "/seo" ? 960 : 1472} className="h-56 w-full rounded-[22px] object-cover md:h-[400px]" />
           <div className="px-3 pb-5 md:px-6 md:py-6">
             <div className="flex items-center justify-between">
               <span className="rounded-full bg-brand px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-primary-foreground">{c.tag}</span>
@@ -68,7 +80,7 @@ export function CaseStack() {
                 </div>
               ))}
             </dl>
-            <Link to={c.to} className="mt-6 inline-block font-semibold text-brand">See the full breakdown →</Link>
+            <Link to={portfolioServicePath(variant, c.to)} className="mt-6 inline-block font-semibold text-brand">See the full breakdown →</Link>
           </div>
         </article>
       ))}
