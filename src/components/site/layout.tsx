@@ -27,13 +27,13 @@ export function SiteHeader({ variant = "client" }: { variant?: PortfolioVariant 
 
   return (
     <header className="sticky top-0 z-50 border-b border-transparent bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-[1280px] items-center justify-between gap-4 px-5 md:px-12">
+      <div className="site-header-inner mx-auto flex h-20 max-w-[1280px] items-center justify-between gap-4 px-5 md:px-12">
         <div className="flex min-w-0 items-center gap-5">
           <Brand variant={variant} />
           <div className="hidden h-6 w-px bg-border lg:block" />
           <p className="hidden truncate text-[13px] text-muted-foreground lg:block">{job ? "Digital Marketer" : "Founder & Owner, Woom"}</p>
         </div>
-        <nav aria-label="Main" className="hidden items-center gap-7 text-[14px] font-medium text-muted-foreground md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 text-[14px] font-medium text-muted-foreground md:flex max-xl:hidden">
           <Link to={home} hash="work" className="hover:text-foreground">Work</Link>
           {NAV.map((n) => (
             <Link key={n.path} to={portfolioServicePath(variant, n.path)} className="hover:text-foreground" activeProps={{ className: "text-foreground" }}>
@@ -47,7 +47,7 @@ export function SiteHeader({ variant = "client" }: { variant?: PortfolioVariant 
           </Link>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-border md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-border md:hidden max-xl:grid"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -57,7 +57,7 @@ export function SiteHeader({ variant = "client" }: { variant?: PortfolioVariant 
         </div>
       </div>
       {open && (
-        <nav aria-label="Mobile" className="border-t border-border bg-background px-5 pb-6 pt-2 md:hidden">
+        <nav aria-label="Mobile" className="border-t border-border bg-background px-5 pb-6 pt-2 md:hidden max-xl:block">
           <Link to={home} hash="work" onClick={() => setOpen(false)} className="block border-b border-border py-4 font-display text-[22px] font-extrabold">Work</Link>
           {NAV.map((n) => (
             <Link key={n.path} to={portfolioServicePath(variant, n.path)} onClick={() => setOpen(false)} className="block border-b border-border py-4 font-display text-[22px] font-extrabold">
@@ -120,7 +120,7 @@ export function SiteFooter({ variant = "client" }: { variant?: PortfolioVariant 
 
 export function Section({ id, children, className }: { id?: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} className={cn("mx-auto max-w-[1280px] scroll-mt-24 px-5 py-16 md:px-12 md:py-24", className)}>
+    <section id={id} className={cn("site-section mx-auto max-w-[1280px] scroll-mt-24 px-5 py-16 md:px-12 md:py-24", className)}>
       {children}
     </section>
   );
@@ -128,7 +128,7 @@ export function Section({ id, children, className }: { id?: string; children: Re
 
 export function SectionTitle({ eyebrow, title, meta }: { eyebrow: string; title: ReactNode; meta?: string }) {
   return (
-    <div className="mb-10 grid gap-3 sm:flex sm:items-end sm:justify-between sm:gap-6">
+    <div className="section-title mb-10 grid gap-3 sm:flex sm:items-end sm:justify-between sm:gap-6">
       <div>
         <p className="eyebrow">{eyebrow}</p>
         <h2 className="mt-2 text-[32px] font-extrabold leading-[1.04] text-foreground md:text-[44px]">{title}</h2>

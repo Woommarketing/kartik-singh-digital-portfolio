@@ -58,7 +58,7 @@ export function CaseStack({ variant = "client" }: { variant?: PortfolioVariant }
       {CASES.map((c, i) => (
         <article
           key={c.tag}
-          className="sticky mb-8 grid gap-6 rounded-[28px] border border-border bg-background p-3 shadow-brand md:grid-cols-[0.9fr_1.1fr] md:p-3"
+          className="case-stack-card sticky mb-8 grid gap-6 rounded-[28px] border border-border bg-background p-3 shadow-brand md:grid-cols-[0.9fr_1.1fr] md:p-3"
           style={{ top: `${96 + i * 22}px` }}
         >
           <img src={c.img} alt={c.alt} loading="lazy" width={c.to === "/seo" ? 1536 : 1104} height={c.to === "/seo" ? 960 : 1472} className="h-56 w-full rounded-[22px] object-cover md:h-[400px]" />

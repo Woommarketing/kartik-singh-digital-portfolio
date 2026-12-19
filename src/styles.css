@@ -217,3 +217,85 @@ h1, h2, h3, h4 {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Small screens get their own composition; the desktop canvas stays untouched. */
+@media (width < 1280px) {
+  .site-header-inner { height: 72px; padding-inline: 24px; }
+  .portfolio-hero { padding: 24px 24px 0; }
+  .hero-stage { display: flex; flex-direction: column; gap: 28px; }
+  .hero-copy { order: 0; padding-block: 0; width: 100%; }
+  .hero-copy h1 { font-size: clamp(44px, 7.5vw, 72px); text-wrap: balance; }
+  .hero-copy > p:last-of-type { font-size: 16px; margin-top: 20px; }
+  .hero-actions { margin-top: 24px; }
+  .hero-dashboard {
+    display: block; position: relative; inset: auto; order: 1;
+    width: 100%; max-width: 440px; margin-inline: auto;
+    transform: none !important; will-change: auto;
+  }
+  .hero-dashboard > div { width: 100%; transform: rotate(-1deg); padding: 20px; }
+  .hero-dashboard > div > div:nth-child(2) p:last-child { font-size: 28px; }
+  .hero-float { display: none; }
+  .hero-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+  .hero-bento > * { min-width: 0; grid-column: auto; grid-row: auto; }
+  .hero-reach { order: 0; }
+  .hero-impressions { order: 1; }
+  .hero-brand { order: 2; padding: 24px; }
+  .hero-case { order: 3; }
+  .hero-contact { order: 4; grid-column: 1 / -1; padding: 24px; }
+  .hero-brand > div:last-child { display: grid; margin-top: 24px; }
+  .hero-case img { min-height: 280px; height: 100%; }
+  .site-section { padding: 56px 24px; }
+  .section-title { margin-bottom: 28px; }
+  .case-stack-card { position: relative; top: auto !important; }
+  #about > div:first-child { gap: 32px; }
+  #about h2 { font-size: clamp(36px, 5.5vw, 52px); }
+  #services a.group h3 { margin-top: 28px; }
+}
+
+@media (width >= 960px) and (width < 1280px) and (orientation: landscape) {
+  .hero-stage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 40px; }
+  .hero-copy { text-align: left; }
+  .hero-copy h1 { font-size: 64px; }
+  .hero-copy > p { margin-inline: 0; }
+  .hero-actions { justify-content: flex-start; }
+  .hero-dashboard { max-width: 400px; }
+}
+
+@media (width < 640px) {
+  .site-header-inner { height: 64px; padding-inline: 20px; }
+  .portfolio-hero { padding: 20px 20px 0; }
+  .hero-stage { gap: 24px; }
+  .hero-copy > p:first-child { font-size: 11px; padding-inline: 12px; margin-bottom: 18px; }
+  .hero-copy h1 { font-size: clamp(40px, 11.5vw, 56px); }
+  .hero-copy > p:last-of-type { font-size: 15px; line-height: 1.6; margin-top: 16px; }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+  .hero-actions a { justify-content: center; padding-inline: 10px; font-size: 13px; }
+  .hero-dashboard > div { padding: 16px; border-radius: 22px; }
+  .hero-bento { gap: 12px; margin-top: 24px; }
+  .hero-reach, .hero-impressions { padding: 18px 14px; border-radius: 22px; }
+  .hero-reach > p:first-child, .hero-impressions > p:first-child { font-size: 11px; }
+  .hero-reach > p:nth-child(2), .hero-impressions > p:nth-child(2) { font-size: 28px; }
+  .hero-reach > div { height: 40px; margin-top: 16px; gap: 5px; }
+  .hero-impressions > p:last-child { font-size: 11px; line-height: 1.6; }
+  .hero-brand, .hero-case { grid-column: 1 / -1; border-radius: 24px; }
+  .hero-brand > p { font-size: 36px; }
+  .hero-brand > div:last-child { margin-top: 20px; }
+  .hero-case img { height: 250px; min-height: 0; }
+  .hero-contact { padding: 22px; border-radius: 24px; }
+  .hero-contact > p { font-size: 28px; }
+  .site-section { padding: 44px 20px; }
+  .section-title h2 { font-size: 32px; text-wrap: balance; }
+  #about > div:first-child > .reveal { max-width: 300px; }
+  #about ol { margin-top: 36px; }
+  #results > div:first-of-type { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #results > div:first-of-type > div { padding: 18px 14px; border-radius: 22px; }
+  #results > div:first-of-type > div p:first-child { font-size: 26px; }
+  #results > div:first-of-type > div p:last-child { font-size: 12px; }
+  .case-stack-card { gap: 16px; margin-bottom: 20px; }
+  .case-stack-card > img { height: 180px; }
+  .case-stack-card h3 { font-size: 28px; }
+  .case-stack-card dl { font-size: 14px; margin-top: 20px; }
+  .case-stack-card > div > div:first-child { gap: 8px; }
+  .case-stack-card > div > div:first-child > span:first-child { font-size: 9px; letter-spacing: 0.08em; }
+  .case-stack-card > div > div:first-child > span:last-child { flex-shrink: 0; }
+}
