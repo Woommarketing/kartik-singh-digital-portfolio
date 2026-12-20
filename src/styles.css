@@ -220,6 +220,9 @@ h1, h2, h3, h4 {
 
 /* Small screens get their own composition; the desktop canvas stays untouched. */
 @media (width < 1280px) {
+  .site-main-nav { display: none; }
+  .site-menu-toggle { display: grid; }
+  .site-mobile-nav { display: block; max-height: calc(100dvh - 72px); overflow-y: auto; }
   .site-header-inner { height: 72px; padding-inline: 24px; }
   .portfolio-hero { padding: 24px 24px 0; }
   .hero-stage { display: flex; flex-direction: column; gap: 28px; }

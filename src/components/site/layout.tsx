@@ -33,7 +33,7 @@ export function SiteHeader({ variant = "client" }: { variant?: PortfolioVariant 
           <div className="hidden h-6 w-px bg-border lg:block" />
           <p className="hidden truncate text-[13px] text-muted-foreground lg:block">{job ? "Digital Marketer" : "Founder & Owner, Woom"}</p>
         </div>
-        <nav aria-label="Main" className="hidden items-center gap-7 text-[14px] font-medium text-muted-foreground md:flex max-xl:hidden">
+        <nav aria-label="Main" className="site-main-nav hidden items-center gap-7 text-[14px] font-medium text-muted-foreground md:flex">
           <Link to={home} hash="work" className="hover:text-foreground">Work</Link>
           {NAV.map((n) => (
             <Link key={n.path} to={portfolioServicePath(variant, n.path)} className="hover:text-foreground" activeProps={{ className: "text-foreground" }}>
@@ -47,7 +47,7 @@ export function SiteHeader({ variant = "client" }: { variant?: PortfolioVariant 
           </Link>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-border md:hidden max-xl:grid"
+            className="site-menu-toggle grid h-11 w-11 place-items-center rounded-full border border-border md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -57,7 +57,7 @@ export function SiteHeader({ variant = "client" }: { variant?: PortfolioVariant 
         </div>
       </div>
       {open && (
-        <nav aria-label="Mobile" className="border-t border-border bg-background px-5 pb-6 pt-2 md:hidden max-xl:block">
+        <nav aria-label="Mobile" className="site-mobile-nav border-t border-border bg-background px-5 pb-6 pt-2 md:hidden">
           <Link to={home} hash="work" onClick={() => setOpen(false)} className="block border-b border-border py-4 font-display text-[22px] font-extrabold">Work</Link>
           {NAV.map((n) => (
             <Link key={n.path} to={portfolioServicePath(variant, n.path)} onClick={() => setOpen(false)} className="block border-b border-border py-4 font-display text-[22px] font-extrabold">
