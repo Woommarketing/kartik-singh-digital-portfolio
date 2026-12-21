@@ -1,5 +1,6 @@
 # Current work
 
-- [x] Polish mobile and tablet opening, cards and navigation without changing desktop.
-- [x] Check mobile, tablet, service links, reduced motion and desktop visual parity.
-- [x] Resolve checks and commit the changes.
+- [x] Reproduce missing mobile images and identify the loading or visibility cause.
+- [x] Fix image visibility on phones and tablets without changing desktop.
+- [x] Verify founder, service and case-study images after fresh loads and reloads.
+- [x] Run project checks and commit the verified fix.

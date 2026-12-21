@@ -249,6 +249,8 @@ h1, h2, h3, h4 {
   .hero-case img { min-height: 280px; height: 100%; }
   .site-section { padding: 56px 24px; }
   .section-title { margin-bottom: 28px; }
+  /* Never hide media behind the reveal animation on touch-sized screens. */
+  .reveal { opacity: 1; }
   .case-stack-card { position: relative; top: auto !important; }
   #about > div:first-child { gap: 32px; }
   #about h2 { font-size: clamp(36px, 5.5vw, 52px); }
