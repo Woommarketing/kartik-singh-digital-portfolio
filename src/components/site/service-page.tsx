@@ -1,3 +1,4 @@
+import { PortfolioImage } from "@/components/site/portfolio-image";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ArrowRight, Check } from "lucide-react";
@@ -44,7 +45,7 @@ export function ServicePage(p: ServicePageProps) {
             </div>
           </div>
           <Tilt>
-            <img src={p.heroImg} alt={p.heroAlt} fetchPriority="high" width={1536} height={960} className="aspect-[16/11] w-full rotate-1 rounded-[28px] border-4 border-background object-cover shadow-brand" />
+            <PortfolioImage src={p.heroImg} alt={p.heroAlt} fetchPriority="high" width={1536} height={960} className="aspect-[16/11] w-full rotate-1 rounded-[28px] border-4 border-background object-cover shadow-brand" />
           </Tilt>
         </section>
 

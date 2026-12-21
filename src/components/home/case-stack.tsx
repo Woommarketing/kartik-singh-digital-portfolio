@@ -1,3 +1,4 @@
+import { PortfolioImage } from "@/components/site/portfolio-image";
 import { Link } from "@tanstack/react-router";
 import { IMG } from "@/lib/images";
 import { portfolioServicePath, type ClientServicePath, type PortfolioVariant } from "@/lib/portfolio";
@@ -61,7 +62,7 @@ export function CaseStack({ variant = "client" }: { variant?: PortfolioVariant }
           className="case-stack-card sticky mb-8 grid gap-6 rounded-[28px] border border-border bg-background p-3 shadow-brand md:grid-cols-[0.9fr_1.1fr] md:p-3"
           style={{ top: `${96 + i * 22}px` }}
         >
-          <img src={c.img} alt={c.alt} loading="lazy" width={c.to === "/seo" ? 1536 : 1104} height={c.to === "/seo" ? 960 : 1472} className="h-56 w-full rounded-[22px] object-cover md:h-[400px]" />
+          <PortfolioImage src={c.img} alt={c.alt} loading="lazy" width={c.to === "/seo" ? 1536 : 1104} height={c.to === "/seo" ? 960 : 1472} className="h-56 w-full rounded-[22px] object-cover md:h-[400px]" />
           <div className="px-3 pb-5 md:px-6 md:py-6">
             <div className="flex items-center justify-between">
               <span className="rounded-full bg-brand px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-primary-foreground">{c.tag}</span>

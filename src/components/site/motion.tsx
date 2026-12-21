@@ -72,10 +72,10 @@ export function Tilt({ children, className, style }: { children: ReactNode; clas
   return (
     <div
       ref={ref}
-      className={cn("transition-transform duration-300 ease-out will-change-transform", className)}
+      className={cn("touch-static transition-transform duration-300 ease-out will-change-transform", className)}
       style={style}
       onPointerMove={(e) => {
-        if (reduced || e.pointerType !== "mouse" || !ref.current) return;
+        if (reduced || e.pointerType !== "mouse" || window.matchMedia("(max-width: 1279px)").matches || !ref.current) return;
         const r = ref.current.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
@@ -96,22 +96,29 @@ export function Parallax({ children, speed, className }: { children: ReactNode; 
   const reduced = usePrefersReducedMotion();
   useEffect(() => {
     if (reduced) return;
+    const smallScreen = window.matchMedia("(max-width: 1279px)");
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
+      if (smallScreen.matches) {
+        if (ref.current) ref.current.style.transform = "";
+        return;
+      }
       raf = requestAnimationFrame(() => {
         if (ref.current) ref.current.style.transform = `translate3d(0, ${window.scrollY * speed}px, 0)`;
       });
     };
     onScroll();
+    smallScreen.addEventListener("change", onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      smallScreen.removeEventListener("change", onScroll);
       cancelAnimationFrame(raf);
     };
   }, [speed, reduced]);
   return (
-    <div ref={ref} className={cn("will-change-transform", className)}>
+    <div ref={ref} className={cn("touch-static will-change-transform", className)}>
       {children}
     </div>
   );

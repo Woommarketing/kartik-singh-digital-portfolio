@@ -1,6 +1,6 @@
 # Current work
 
-- [x] Reproduce missing mobile images and identify the loading or visibility cause.
-- [x] Fix image visibility on phones and tablets without changing desktop.
-- [x] Verify founder, service and case-study images after fresh loads and reloads.
-- [x] Run project checks and commit the verified fix.
+- [ ] Stabilise mobile photo loading and remove touch compositor/reveal dependencies across all portfolio pages.
+- [ ] Contain small-screen layout overflow and prevent form-focus zoom without blocking pinch zoom.
+- [ ] Verify images, scrolling, reloads and screen scale on phones/tablets, plus desktop parity.
+- [ ] Run checks and save the verified changes.

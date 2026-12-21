@@ -1,3 +1,4 @@
+import { PortfolioImage } from "@/components/site/portfolio-image";
 import { ServicePage } from "@/components/site/service-page";
 import { Section, SectionTitle, Chip } from "@/components/site/layout";
 import { GrowthChart, BarList } from "@/components/site/charts";
@@ -233,11 +234,11 @@ export function SocialMediaPage({ variant = "client" }: VariantProps) {
         <Section>
           <div className="grid gap-6 md:grid-cols-2">
             <figure className="overflow-hidden rounded-[28px] border border-border">
-              <img src={IMG.videoEdit} alt="Video editing timeline with vertical reel clips" loading="lazy" width={1536} height={960} className="aspect-[16/10] w-full object-cover" />
+              <PortfolioImage src={IMG.videoEdit} alt="Video editing timeline with vertical reel clips" loading="lazy" width={1536} height={960} className="aspect-[16/10] w-full object-cover" />
               <figcaption className="p-6"><p className="font-display text-[20px] font-extrabold">Video, edited for the feed</p><p className="mt-1 text-[14px] text-muted-foreground">Vertical first, captions on, hook in the first second.</p></figcaption>
             </figure>
             <figure className="overflow-hidden rounded-[28px] border border-border">
-              <img src={IMG.heroCreator} alt="Creator filming a vertical video on a city street" loading="lazy" width={1104} height={1472} className="aspect-[16/10] w-full object-cover object-top" />
+              <PortfolioImage src={IMG.heroCreator} alt="Creator filming a vertical video on a city street" loading="lazy" width={1104} height={1472} className="aspect-[16/10] w-full object-cover object-top" />
               <figcaption className="p-6"><p className="font-display text-[20px] font-extrabold">Creator-style content</p><p className="mt-1 text-[14px] text-muted-foreground">Native, talk-to-camera videos that feel like the feed, not an ad.</p></figcaption>
             </figure>
           </div>
@@ -304,7 +305,7 @@ export function WebDevelopmentPage({ variant = "client" }: VariantProps) {
       middle={
         <Section>
           <div className="grid items-center gap-8 lg:grid-cols-2">
-            <img src={IMG.ecommerce} alt="Tablet showing an online store beside packed shipping boxes" loading="lazy" width={1536} height={960} className="aspect-[16/10] w-full rounded-[28px] object-cover shadow-brand" />
+            <PortfolioImage src={IMG.ecommerce} alt="Tablet showing an online store beside packed shipping boxes" loading="lazy" width={1536} height={960} className="aspect-[16/10] w-full rounded-[28px] object-cover shadow-brand" />
             <div>
               <SectionTitle eyebrow="Projects" title="Recent builds" />
               <div className="space-y-4">

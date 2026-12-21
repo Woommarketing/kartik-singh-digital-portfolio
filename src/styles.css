@@ -220,6 +220,19 @@ h1, h2, h3, h4 {
 
 /* Small screens get their own composition; the desktop canvas stays untouched. */
 @media (width < 1280px) {
+  /* Contain layout overflow without disabling pinch zoom or vertical scrolling. */
+  html, body { max-width: 100%; overflow-x: clip; }
+  main { min-width: 0; overflow-wrap: anywhere; }
+  main .grid > *, main .flex > * { min-width: 0; }
+  main img { max-width: 100%; }
+  main input, main select, main textarea { font-size: 16px; }
+  /* Photos stay on normal painted layers, including during fast touch scrolling. */
+  .touch-static, .reveal, .reveal.is-in {
+    opacity: 1;
+    transform: none !important;
+    will-change: auto;
+    transition: none;
+  }
   .site-main-nav { display: none; }
   .site-menu-toggle { display: grid; }
   .site-mobile-nav { display: block; max-height: calc(100dvh - 72px); overflow-y: auto; }
@@ -249,8 +262,6 @@ h1, h2, h3, h4 {
   .hero-case img { min-height: 280px; height: 100%; }
   .site-section { padding: 56px 24px; }
   .section-title { margin-bottom: 28px; }
-  /* Never hide media behind the reveal animation on touch-sized screens. */
-  .reveal { opacity: 1; }
   .case-stack-card { position: relative; top: auto !important; }
   #about > div:first-child { gap: 32px; }
   #about h2 { font-size: clamp(36px, 5.5vw, 52px); }

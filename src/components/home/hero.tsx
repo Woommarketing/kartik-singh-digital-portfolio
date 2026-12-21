@@ -1,3 +1,4 @@
+import { PortfolioImage } from "@/components/site/portfolio-image";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Search } from "lucide-react";
 import { Parallax, Tilt, CountUp } from "@/components/site/motion";
@@ -69,7 +70,7 @@ export function Hero({ variant = "client" }: { variant?: PortfolioVariant }) {
           </div>
         </Tilt>
         <Tilt className="hero-case relative overflow-hidden rounded-[28px] md:row-span-2">
-          <img src={IMG.researchBooks} alt="Research journals and laptop on a desk" loading="lazy" width={1104} height={1472} className="h-full min-h-[320px] w-full object-cover" />
+          <PortfolioImage src={IMG.researchBooks} alt="Research journals and laptop on a desk" loading="lazy" width={1104} height={1472} className="h-full min-h-[320px] w-full object-cover" />
           <div className="absolute inset-0 bg-linear-to-t from-ink/80 to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 text-ink-foreground">
             <span className="rounded-full bg-brand px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">Case study</span>

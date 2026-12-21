@@ -1,3 +1,4 @@
+import { PortfolioImage } from "@/components/site/portfolio-image";
 import { Link } from "@tanstack/react-router";
 import { Search, TrendingUp, Instagram, Code2, ArrowRight, ShieldCheck, Gauge, MessageCircle, Target } from "lucide-react";
 import { SiteHeader, SiteFooter, Section, SectionTitle, Chip, AuditBanner } from "@/components/site/layout";
@@ -78,7 +79,7 @@ export function HomePage({ variant = "client" }: { variant?: PortfolioVariant })
           <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <Reveal className="relative mx-auto w-full max-w-[420px]">
               <div className="-rotate-3 rounded-[28px] border border-border bg-background p-3 shadow-brand">
-                <img src={IMG.founderDesk} alt={job ? "Digital marketer working on a laptop with marketing charts" : "Founder at work on a laptop with marketing charts"} loading="lazy" width={1104} height={1472} className="aspect-[4/5] w-full rounded-[22px] object-cover" />
+                <PortfolioImage src={IMG.founderDesk} alt={job ? "Digital marketer working on a laptop with marketing charts" : "Founder at work on a laptop with marketing charts"} loading="lazy" width={1104} height={1472} className="aspect-[4/5] w-full rounded-[22px] object-cover" />
               </div>
               <span className="absolute -bottom-3 left-8 -rotate-3 rounded-full bg-brand px-4 py-1.5 text-[12px] font-semibold uppercase tracking-widest text-primary-foreground">{job ? "Kartik Singh · Digital Marketer" : "Founder & Owner, Woom"}</span>
             </Reveal>
@@ -245,7 +246,7 @@ export function HomePage({ variant = "client" }: { variant?: PortfolioVariant })
         <Section id="approach">
           <SectionTitle eyebrow="How I work" title={<>A simple process, <span className="text-brand">done properly</span></>} />
           <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
-            <img src={IMG.strategyWall} alt="Strategy wall with sticky notes and charts" loading="lazy" width={1536} height={960} className="h-full min-h-[280px] w-full rounded-[28px] object-cover" />
+            <PortfolioImage src={IMG.strategyWall} alt="Strategy wall with sticky notes and charts" loading="lazy" width={1536} height={960} className="h-full min-h-[280px] w-full rounded-[28px] object-cover" />
             <div className="grid gap-4">
               {[
                 { icon: Target, t: "1. Audit & goals", d: "We start by looking at what already exists: your ad accounts, Search Console, social profiles and website speed. Then we agree on one or two goals that matter to the business — reach in a new market, page-one rankings for a service, or more enquiries — instead of chasing ten metrics at once." },
@@ -340,7 +341,7 @@ function ServiceStory({ variant, img, alt, to, title, text }: { variant: Portfol
   return (
     <Reveal>
       <article className="h-full overflow-hidden rounded-[28px] border border-border bg-background shadow-soft">
-        <img src={img} alt={alt} loading="lazy" width={1536} height={960} className="aspect-[16/9] w-full object-cover" />
+        <PortfolioImage src={img} alt={alt} loading="lazy" width={1536} height={960} className="aspect-[16/9] w-full object-cover" />
         <div className="p-6 md:p-8">
           <h3 className="text-[26px] font-extrabold leading-tight">{title}</h3>
           <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{text}</p>
