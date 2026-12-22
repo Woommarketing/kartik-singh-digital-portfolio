@@ -10,5 +10,5 @@ export function PortfolioImage({ loading, decoding = "async", ...props }: ImgHTM
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
-  return <img {...props} decoding={decoding} loading={smallScreen ? "eager" : loading} />;
+  return <img {...props} decoding={smallScreen ? "sync" : decoding} loading={smallScreen ? "eager" : loading} />;
 }

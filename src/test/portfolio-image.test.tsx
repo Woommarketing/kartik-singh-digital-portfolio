@@ -26,6 +26,7 @@ describe("Portfolio photo loading", () => {
     mockScreen(true);
     render(<PortfolioImage src="/photo.jpg" alt="Marketing workspace" loading="lazy" />);
     expect(screen.getByRole("img", { name: "Marketing workspace" })).toHaveAttribute("loading", "eager");
+    expect(screen.getByRole("img", { name: "Marketing workspace" })).toHaveAttribute("decoding", "sync");
   });
 
   it("keeps desktop photos lazy and preserves the first photo's priority", () => {

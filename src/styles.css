@@ -225,6 +225,9 @@ h1, h2, h3, h4 {
   main { min-width: 0; overflow-wrap: anywhere; }
   main .grid > *, main .flex > * { min-width: 0; }
   main img { max-width: 100%; }
+  /* Individual rotate creates another compositor layer, even with transform:none. */
+  #about > div:first-child > .reveal > div,
+  main img { rotate: none; }
   main input, main select, main textarea { font-size: 16px; }
   /* Photos stay on normal painted layers, including during fast touch scrolling. */
   .touch-static, .reveal, .reveal.is-in {
