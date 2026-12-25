@@ -32,3 +32,4 @@ use the editor.
 ## Portfolio architecture
 
 - Keep the client and job portfolios on shared page components with explicit variant props; paths, metadata and audience-specific copy differ while the underlying work and results stay consistent.
+- Import portfolio photos from repository JPEGs through src/lib/images.ts so deployments on external hosts do not depend on Lovable-only asset paths.
